@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Appointment - Family Doctor System</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container small">
+      <header class="header">
+        <h1>Add Appointment</h1>
+        <div class="header-actions">
+          <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+        </div>
+      </header>
+
+      {% if errors %}
+        <div class="error-list">
+          <ul>
+            {% for err in errors %}
+              <li>{{ err }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('add_appointment') }}" class="form">
+        <label>Patient Name</label>
+        <input type="text" name="patient_name" value="{{ form.patient_name if form else '' }}" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" value="{{ form.phone if form else '' }}" required>
+
+        <label>Health Card ID</label>
+        <input type="text" name="health_card" value="{{ form.health_card if form else '' }}" required>
+
+        <label>Appointment Date</label>
+        <input type="date" name="appointment_date" value="{{ form.appointment_date if form else '' }}" required>
+
+        <label>Appointment Time</label>
+        <input type="time" name="appointment_time" value="{{ form.appointment_time if form else '' }}" required>
+
+        <label>Reason</label>
+        <textarea name="reason">{{ form.reason if form else '' }}</textarea>
+
+        <button type="submit" class="btn primary">Save Appointment</button>
+      </form>
+    </div>
+  </body>
+</html>

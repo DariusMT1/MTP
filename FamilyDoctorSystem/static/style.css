@@ -1,0 +1,53 @@
+/* Basic style for Family Doctor Appointment Management System
+   White background, light blue accents, centered forms and responsive layout
+*/
+
+:root{
+  --blue: #2f86d5;
+  --light-blue: #e8f4fd;
+  --muted: #6b7280;
+}
+
+*{box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+body{margin:0;background:#fff;color:#111}
+
+.centered-container{display:flex;align-items:center;justify-content:center;height:100vh}
+.card{background:#fff;border:1px solid #e6eef7;padding:24px;border-radius:8px;box-shadow:0 6px 18px rgba(47,134,213,0.06);width:380px}
+.login-card h2{text-align:center;margin-top:0;color:var(--blue)}
+
+label{display:block;margin-top:12px;font-weight:600}
+input[type=text], input[type=password], input[type=date], input[type=time], textarea{width:100%;padding:10px;border:1px solid #dbe9fb;border-radius:4px;margin-top:6px}
+textarea{min-height:80px}
+
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--blue);text-decoration:none;cursor:pointer}
+.btn:hover{opacity:0.9}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{background:#ff6b6b;color:#fff}
+.btn.small{padding:6px 8px;font-size:13px}
+
+.container{max-width:1100px;margin:24px auto;padding:12px}
+.container.small{max-width:720px;margin:36px auto}
+.header{display:flex;justify-content:space-between;align-items:center}
+.header h1{margin:0;color:var(--blue);font-size:20px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.search-form{display:flex;gap:8px}
+.search-form input{padding:8px;border-radius:6px;border:1px solid #dbe9fb}
+
+.appointments{width:100%;border-collapse:collapse;margin-top:16px}
+.appointments thead th{text-align:left;padding:10px;background:var(--light-blue);color:var(--blue);font-weight:700}
+.appointments tbody td{padding:10px;border-bottom:1px solid #f1f7fb}
+.actions a{margin-right:6px}
+
+.flash-messages{margin-top:12px}
+.flash{padding:10px;border-radius:6px;margin-bottom:8px}
+.flash.success{background:#e6f7eb;color:#105f2d}
+.flash.info{background:#eef6ff;color:#08457a}
+.flash.warning{background:#fff4e5;color:#7a4f00}
+.flash.danger{background:#fdecea;color:#7a1212}
+.error{background:#fdecea;padding:8px;border-radius:6px;color:#7a1212}
+.error-list{background:#fdecea;padding:12px;border-radius:6px;color:#7a1212}
+
+@media(max-width:600px){
+  .container{padding:8px}
+  .header{flex-direction:column;align-items:flex-start;gap:8px}
+}
